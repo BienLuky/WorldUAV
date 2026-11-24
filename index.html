@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WorldUAV: Scaling UAV Data Synthesis via World Models</title>
+<meta name="description" content="WorldUAV is a world-model-powered dataset for UAV detection and tracking, with 6,878 UAV videos and 205,778 UAV images. Explore synthesized UAV videos and access the dataset.">
+<link rel="canonical" href="https://bienluky.github.io/WorldUAV/">
+<meta property="og:title" content="WorldUAV: Scaling UAV Data Synthesis via World Models">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://bienluky.github.io/WorldUAV/">
+<meta property="og:description" content="A high-quality UAV dataset and scalable data synthesis framework powered by world models.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23245bc6'/%3E%3Cpath d='m10 18 8 30 14-22 14 22 8-30' fill='none' stroke='white' stroke-width='5' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+:root{color-scheme:light;--ink:#101e3c;--body:#344054;--muted:#667085;--accent:#245bc6;--line:#e4e8ee;--soft:#f6f8fc;--radius:10px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#fff;color:var(--body);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-size:17px;line-height:1.75;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none;text-underline-offset:4px}a:hover{text-decoration:underline}a:focus-visible,button:focus-visible,video:focus-visible{outline:3px solid #6296ee;outline-offset:5px}button{font:inherit}sup{font-size:.65em;line-height:0;vertical-align:super;margin-left:2px}
+.container{width:min(1240px,calc(100% - 64px));margin-inline:auto}.hero{text-align:center;padding:72px 0 0}.hero h1{max-width:1100px;margin:0 auto 28px;color:var(--ink);font-size:clamp(34px,4vw,54px);line-height:1.16;letter-spacing:-.035em;font-weight:760;text-wrap:balance}
+.authors{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 16px;max-width:1030px;margin:0 auto 18px;padding:0;list-style:none;color:var(--ink);font-size:19px;line-height:1.9}.authors li{white-space:nowrap}.authors a{color:inherit}.authors .first-author{font-weight:650}
+.affiliations{margin:0;font-size:16px;line-height:1.8;color:#475467}.affiliations span{display:block}.correspondence{margin:10px 0 0;color:var(--muted);font-size:14px}.resources{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:27px}.resource{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:46px;padding:9px 18px;border:1px solid var(--line);border-radius:8px;font-size:15px;line-height:1.5;font-weight:600;background:#fff;color:var(--body);text-decoration:none}.resource svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.resource small{font-size:12px;font-weight:400}.resource:disabled{color:#6b7280;background:#fafbfc;cursor:not-allowed}.resource.primary{background:var(--accent);border-color:var(--accent);color:#fff}.resource.primary:hover{background:#174bad;text-decoration:none}
+.showcase{margin-top:66px}.section-title{margin:0;color:var(--ink);font-size:32px;font-weight:700;line-height:1.3;letter-spacing:-.025em}.section-title::after{content:"";display:block;width:52px;height:3px;background:var(--accent);margin-top:15px}.showcase-heading{text-align:center}.showcase-heading .section-title::after{margin-inline:auto}.section-description{margin:15px 0 0;color:var(--muted);font-size:16px}.gallery-controls{display:flex;justify-content:center;margin:12px 0 26px}.playback-toggle{display:inline-flex;align-items:center;gap:7px;padding:4px 10px;border:0;background:transparent;color:var(--muted);font-size:14px;cursor:pointer}.playback-toggle:hover{color:var(--accent)}.playback-toggle svg{height:15px;width:15px;fill:currentColor}.playback-toggle[hidden]{display:none}
+.video-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.clip{margin:0;min-width:0;border-radius:var(--radius);overflow:hidden;background:#101722;box-shadow:0 1px 4px #101e3c12}.clip video{display:block;width:100%;height:100%;aspect-ratio:16/9;object-fit:contain;background:#101722}.portrait-grid{max-width:940px;margin:24px auto 0;gap:30px}.portrait-grid .clip{width:100%;max-width:270px;justify-self:center}.portrait-grid video{aspect-ratio:9/16}
+.text-section{max-width:900px;margin:66px auto 0}.abstract-text{margin:24px 0 0;text-align:justify;hyphens:auto;font-size:17px;line-height:1.85}.citation{margin-top:52px;padding-bottom:70px}.citation-placeholder{min-height:42px}.footer{border-top:1px solid var(--line);padding:20px 24px 28px;text-align:center;font-size:13px;color:var(--muted)}.footer a{color:inherit}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(min-width:1440px){.hero h1{font-size:56px}}
+@media(max-width:900px){.container{width:calc(100% - 40px)}.hero{padding-top:48px}.hero h1{font-size:42px}.authors{font-size:17px;gap:2px 14px}.video-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.portrait-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.showcase{margin-top:50px}}
+@media(max-width:560px){.container{width:calc(100% - 32px)}.hero{padding-top:34px}.hero h1{font-size:34px;margin-bottom:22px;letter-spacing:-.03em}.authors{font-size:16px;gap:3px 12px;margin-bottom:16px}.affiliations{font-size:14px}.correspondence{font-size:13px}.resources{gap:8px;margin-top:22px}.resource{padding:9px 12px;font-size:14px}.resource small{display:block;font-size:11px}.showcase{margin-top:44px}.section-title{font-size:27px}.section-description{font-size:14px}.video-grid{grid-template-columns:1fr;gap:14px}.portrait-grid{grid-template-columns:1fr;gap:18px;margin-top:18px}.portrait-grid .clip{max-width:300px}.text-section{margin-top:44px}.abstract-text{text-align:left;font-size:16px;line-height:1.8}.citation{margin-top:40px;padding-bottom:46px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<main class="container">
+<header class="hero">
+<h1>WorldUAV: Scaling UAV Data Synthesis via World Models</h1>
+<ul class="authors" aria-label="Authors"><li class="first-author"><a href="https://bienluky.github.io/" target="_blank" rel="noopener noreferrer">Xuewen Liu</a><sup>1</sup></li>
+<li>Mengjuan Chen<sup>1</sup></li>
+<li>Jing Zhang<sup>1</sup></li>
+<li>Mengzhe Shen<sup>1</sup></li>
+<li>Zekun Xu<sup>1</sup></li>
+<li>Zibo Chen<sup>1</sup></li>
+<li>Zuoxiu Zhang<sup>1</sup></li>
+<li>Yue Dong<sup>1</sup></li>
+<li>Zhikai Li<sup>1,†</sup></li>
+<li><a href="https://people.ucas.ac.cn/~guqingyi?language=en" target="_blank" rel="noopener noreferrer">Qingyi Gu</a><sup>2,†</sup></li></ul>
+<p class="affiliations"><span><sup>1</sup> Institute of Automation, Chinese Academy of Sciences</span><span><sup>2</sup> University of the Chinese Academy of Sciences</span></p>
+<p class="correspondence">† Zhikai Li and Qingyi Gu are co-corresponding authors.</p>
+<nav class="resources" aria-label="Project resources">
+<!-- Replace these disabled buttons with links when the paper and code are released. -->
+<button class="resource" type="button" disabled title="The arXiv paper is not yet available"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg><span>arXiv <small>· Coming soon</small></span></button>
+<button class="resource" type="button" disabled title="The GitHub code repository is not yet available"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-14-2 18"/></svg><span>GitHub <small>· Coming soon</small></span></button>
+<a class="resource primary" href="https://modelscope.cn/datasets/BienLuky/WorldUAV" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/></svg><span>ModelScope</span></a>
+</nav>
+</header>
+<section class="showcase" aria-labelledby="videos-heading">
+<div class="showcase-heading"><h2 class="section-title" id="videos-heading">WorldUAV in motion</h2><p class="section-description">24 synthesized UAV videos across diverse real-world scenes.</p></div>
+<div class="gallery-controls"><button class="playback-toggle" id="playback-toggle" type="button" aria-pressed="false" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path id="playback-icon" d="M5 3h3v14H5zM12 3h3v14h-3z"/></svg><span id="playback-label">Pause all videos</span></button></div>
+<div class="video-grid" aria-label="Landscape videos"><figure class="clip"><video src="./videos/0001.mp4" width="1280" height="720" autoplay muted loop playsinline controls preload="metadata" aria-label="WorldUAV synthesized video 0001"><a href="./videos/0001.mp4">Watch video 0001</a></video><figcaption class="sr-only">WorldUAV synthesized UAV video 0001</figcaption></figure>
+<figure class="clip"><video src="./videos/0002.mp4" width="1280" height="720" autoplay muted loop playsinline controls preload="metadata" aria-label="WorldUAV synthesized video 0002"><a href="./videos/0002.mp4">Watch video 0002</a></video><figcaption class="sr-only">WorldUAV synthesized UAV video 0002</figcaption></figure>
+<figure class="clip"><video src="./videos/0003.mp4" width="1138" height="640" autoplay muted loop playsinline controls preload="metadata" aria-label="WorldUAV synthesized video 0003"><a href="./videos/0003.mp4">Watch video 0003</a></video><figcaption class="sr-only">WorldUAV synthesized UAV video 0003</figcaption></figure>
+<figure class="clip"><video src="./videos/0004.mp4" width="960" height="640" autoplay muted loop playsinline controls preload="metadata" aria-label="WorldUAV synthesized video 0004"><a href="./videos/0004.mp4">Watch video 0004</a></video><figcaption class="sr-only">WorldUAV synthesized UAV video 0004</figcaption></figure>
+<figure class="clip"><video src="./videos/0005.mp4" width="854" height="480" autoplay muted loop playsinline controls preload="metadata" aria-label="WorldUAV synthesized video 0005"><a href="./videos/0005.mp4">Watch video 0005</a></video><figcaption class="sr-only">WorldUAV synthesized UAV video 0005</figcaption></figure>
+<figure class="clip"><video src="./videos/0006.mp4" width="854" height="480" autoplay muted loop playsinline controls preload="metadata" aria-label="WorldUAV synthesized video 0006"><a href="./videos/0006.mp4">Watch video 0006</a></video><figcaption class="sr-only">WorldUAV synthesized UAV video 0006</figcaption></figure>
+<figure class="clip"><video src="./videos/0007.mp4" width="854" height="480" autoplay muted loop playsinline controls preload="metadata" aria-label="WorldUAV synthesized video 0007"><a href="./videos/0007.mp4">Watch video 0007</a></video><figcaption class="sr-only">WorldUAV synthesized UAV video 0007</figcaption></figure>
+<figure class="clip"><video src="./videos/0008.mp4" width="1280" height="720" autoplay muted loop playsinline controls preload="metadata" aria-label="WorldUAV synthesized video 0008"><a href="./videos/0008.mp4">Watch video 0008</a></video><figcaption class="sr-only">WorldUAV synthesized UAV video 0008</figcaption></figure>
+<figure class="clip"><video src="./videos/0009.mp4" width="854" height="480" autoplay muted loop playsinline controls preload="metadata" aria-label="WorldUAV synthesized video 0009"><a href="./videos/0009.mp4">Watch video 0009</a></video><figcaption class="sr-only">WorldUAV synthesized UAV video 0009</figcaption></figure>
+<figure class="clip"><video src="./videos/0010.mp4" width="854" height="480" autoplay muted loop playsinline controls preload="metadata" aria-label="WorldUAV synthesized video 0010"><a href="./videos/0010.mp4">Watch video 0010</a></video><figcaption class="sr-only">WorldUAV synthesized UAV video 0010</figcaption></figure>
+<figure class="clip"><video src="./videos/0011.mp4" width="854" height="480" autoplay muted loop playsinline controls preload="metadata" aria-label="WorldUAV synthesized video 0011"><a href="./videos/0011.mp4">Watch video 0011</a></video><figcaption class="sr-only">WorldUAV synthesized UAV video 0011</figcaption></figure>
+<figure class="clip"><video src="./videos/0012.mp4" width="850" height="480" autoplay muted loop playsinline controls preload="metadata" aria-label="WorldUAV synthesized video 0012"><a href="./videos/0012.mp4">Watch video 0012</a></video><figcaption class="sr-only">WorldUAV synthesized UAV video 0012</figcaption></figure>
+<figure class="clip"><video src="./videos/0013.mp4" width="1280" height="720" autoplay muted loop playsinline controls preload="metadata" aria-label="WorldUAV synthesized video 0013"><a href="./videos/0013.mp4">Watch video 0013</a></video><figcaption class="sr-only">WorldUAV synthesized UAV video 0013</figcaption></figure>
+<figure class="clip"><video src="./videos/0014.mp4" width="1280" height="720" autoplay muted loop playsinline controls preload="metadata" aria-label="WorldUAV synthesized video 0014"><a href="./videos/0014.mp4">Watch video 0014</a></video><figcaption class="sr-only">WorldUAV synthesized UAV video 0014</figcaption></figure>
+<figure class="clip"><video src="./videos/0015.mp4" width="854" height="480" autoplay muted loop playsinline controls preload="metadata" aria-label="WorldUAV synthesized video 0015"><a href="./videos/0015.mp4">Watch video 0015</a></video><figcaption class="sr-only">WorldUAV synthesized UAV video 0015</figcaption></figure>
+<figure class="clip"><video src="./videos/0016.mp4" width="854" height="480" autoplay muted loop playsinline controls preload="metadata" aria-label="WorldUAV synthesized video 0016"><a href="./videos/0016.mp4">Watch video 0016</a></video><figcaption class="sr-only">WorldUAV synthesized UAV video 0016</figcaption></figure>
+<figure class="clip"><video src="./videos/0017.mp4" width="854" height="480" autoplay muted loop playsinline controls preload="metadata" aria-label="WorldUAV synthesized video 0017"><a href="./videos/0017.mp4">Watch video 0017</a></video><figcaption class="sr-only">WorldUAV synthesized UAV video 0017</figcaption></figure>
+<figure class="clip"><video src="./videos/0018.mp4" width="854" height="480" autoplay muted loop playsinline controls preload="metadata" aria-label="WorldUAV synthesized video 0018"><a href="./videos/0018.mp4">Watch video 0018</a></video><figcaption class="sr-only">WorldUAV synthesized UAV video 0018</figcaption></figure>
+<figure class="clip"><video src="./videos/0019.mp4" width="854" height="480" autoplay muted loop playsinline controls preload="metadata" aria-label="WorldUAV synthesized video 0019"><a href="./videos/0019.mp4">Watch video 0019</a></video><figcaption class="sr-only">WorldUAV synthesized UAV video 0019</figcaption></figure>
+<figure class="clip"><video src="./videos/0020.mp4" width="854" height="480" autoplay muted loop playsinline controls preload="metadata" aria-label="WorldUAV synthesized video 0020"><a href="./videos/0020.mp4">Watch video 0020</a></video><figcaption class="sr-only">WorldUAV synthesized UAV video 0020</figcaption></figure>
+<figure class="clip"><video src="./videos/0021.mp4" width="910" height="480" autoplay muted loop playsinline controls preload="metadata" aria-label="WorldUAV synthesized video 0021"><a href="./videos/0021.mp4">Watch video 0021</a></video><figcaption class="sr-only">WorldUAV synthesized UAV video 0021</figcaption></figure></div>
+<div class="video-grid portrait-grid" aria-label="Portrait videos"><figure class="clip"><video src="./videos/0022.mp4" width="720" height="1280" autoplay muted loop playsinline controls preload="metadata" aria-label="WorldUAV synthesized video 0022"><a href="./videos/0022.mp4">Watch video 0022</a></video><figcaption class="sr-only">WorldUAV synthesized UAV video 0022</figcaption></figure>
+<figure class="clip"><video src="./videos/0023.mp4" width="720" height="1280" autoplay muted loop playsinline controls preload="metadata" aria-label="WorldUAV synthesized video 0023"><a href="./videos/0023.mp4">Watch video 0023</a></video><figcaption class="sr-only">WorldUAV synthesized UAV video 0023</figcaption></figure>
+<figure class="clip"><video src="./videos/0024.mp4" width="720" height="1280" autoplay muted loop playsinline controls preload="metadata" aria-label="WorldUAV synthesized video 0024"><a href="./videos/0024.mp4">Watch video 0024</a></video><figcaption class="sr-only">WorldUAV synthesized UAV video 0024</figcaption></figure></div>
+</section>
+<section class="text-section" aria-labelledby="abstract-heading"><h2 class="section-title" id="abstract-heading">Abstract</h2><p class="abstract-text">UAV detection and tracking remain constrained by the scarcity of high-quality training data. Existing game-engine-based synthetic UAV data suffer from a substantial synthetic-to-real gap, while the high cost of manually collected real-world UAV data limits dataset scale. Therefore, we introduce WorldUAV, a high-quality UAV dataset constructed through an efficient framework powered by world models. Specifically, WorldUAV directly integrates UAVs into readily available real-world videos, naturally preserving realistic backgrounds, illumination, and scene dynamics. Leveraging the spatiotemporal priors of world models, it generates UAV videos with plausible motion, pose variations, and cross-frame consistency, effectively narrowing the gap between synthetic and real data. We further develop an agentic pipeline orchestrated by a multimodal large language model that acquires sources, plans UAV trajectories, invokes synthesis, and verifies generated videos, enabling fully automated dataset construction. WorldUAV comprises 6,878 UAV videos and 205,778 UAV images. Experiments show that WorldUAV significantly improves the performance of UAV detectors. Moreover, it substantially reduces dataset construction costs, requiring only 15 seconds and USD 0.0005 API cost per high-quality UAV image. Our work offers both a high-quality dataset and a scalable data generation paradigm for UAV detection and tracking.</p></section>
+<section class="text-section citation" aria-labelledby="citation-heading"><h2 class="section-title" id="citation-heading">Citation</h2><div class="citation-placeholder"><!-- Intentionally empty until the arXiv citation is available. --></div></section>
+</main>
+<footer class="footer">WorldUAV · <a href="https://modelscope.cn/datasets/BienLuky/WorldUAV" target="_blank" rel="noopener noreferrer">Dataset on ModelScope</a></footer>
+<script>
+(() => {
+  const videos = [...document.querySelectorAll('video')];
+  const toggle = document.querySelector('#playback-toggle');
+  const label = document.querySelector('#playback-label');
+  const icon = document.querySelector('#playback-icon');
+  const visible = new Set();
+  let paused = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  videos.forEach(video => { video.muted = true; });
+  const play = video => { const pending = video.play(); if (pending) pending.catch(() => {}); };
+  function sync() {
+    videos.forEach(video => {
+      if (!paused && !document.hidden && visible.has(video)) play(video);
+      else video.pause();
+    });
+    toggle.setAttribute('aria-pressed', String(paused));
+    label.textContent = paused ? 'Play all videos' : 'Pause all videos';
+    icon.setAttribute('d', paused ? 'M5 2l12 8-12 8z' : 'M5 3h3v14H5zM12 3h3v14h-3z');
+  }
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => { if (entry.isIntersecting) visible.add(entry.target); else visible.delete(entry.target); });
+      sync();
+    }, {rootMargin:'100px 0px', threshold:0.01});
+    videos.forEach(video => observer.observe(video));
+  } else videos.forEach(video => visible.add(video));
+  toggle.hidden = false;
+  toggle.addEventListener('click', () => { paused = !paused; sync(); });
+  document.addEventListener('visibilitychange', sync);
+  sync();
+})();
+</script>
+</body>
+</html>
