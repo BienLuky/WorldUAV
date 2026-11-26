@@ -4,8 +4,9 @@
 </h1>
 
 <p align="center">
-  <!-- Replace the arXiv badge with a link to the paper when the preprint is available. -->
-  <img src="https://img.shields.io/badge/arXiv-Coming%20soon-B31B1B?style=for-the-badge" alt="arXiv: Coming soon">
+  <a href="https://arxiv.org/abs/2611.33682">
+    <img src="https://img.shields.io/badge/arXiv-2611.33682-B31B1B?style=for-the-badge" alt="arXiv: 2611.33682">
+  </a>
   <a href="https://bienluky.github.io/WorldUAV/">
     <img src="https://img.shields.io/badge/Project%20Page-WorldUAV-76558F?style=for-the-badge" alt="Project Page">
   </a>
@@ -64,12 +65,24 @@ Install the ModelScope SDK:
 python -m pip install --upgrade modelscope
 ```
 
-Download the complete dataset repository to `./WorldUAV`:
+Download the dataset archives to `./WorldUAV`:
 
 ```bash
 modelscope download \
   --dataset BienLuky/WorldUAV \
   --local_dir ./WorldUAV
+```
+
+To download only the image collection or only the video collection, run the corresponding command:
+
+```bash
+# Image collection only
+modelscope download --dataset BienLuky/WorldUAV \
+  --include 'WorldUAV_Image/*' --local_dir ./WorldUAV
+
+# Video collection only
+modelscope download --dataset BienLuky/WorldUAV \
+  --include 'WorldUAV_Video/*' --local_dir ./WorldUAV
 ```
 
 Change `--local_dir` to your preferred destination. See the [official ModelScope command-line documentation](https://github.com/modelscope/modelscope/blob/master/docs/source/command.md#download) for file-selection options.
@@ -88,6 +101,51 @@ dataset_dir = dataset_snapshot_download(
 print(f"Dataset downloaded to: {dataset_dir}")
 ```
 
+### Extract
+
+After downloading all archives for the collection you need, run the following commands from this GitHub repository's root directory (requires `unzip`):
+
+```bash
+# Restore the complete image collection
+bash scripts/pack_worlduav_group.sh image
+
+# Restore the complete video collection
+bash scripts/pack_worlduav_group.sh video
+```
+
+The script extracts all groups into `./WorldUAV`, preserving the original dataset structure:
+
+```text
+WorldUAV/
+├── WorldUAV_Image/
+│   ├── data.yaml
+│   ├── images/
+│   │   ├── train/
+│   │   ├── val/
+│   │   └── test/
+│   ├── labels/
+│   │   ├── train/
+│   │   ├── val/
+│   │   └── test/
+│   └── annotations/train/
+└── WorldUAV_Video/
+    ├── 001/
+    ├── ...
+    └── 028/
+```
+
+ZIP files are retained after extraction. Re-running either command restores the archived files again. If you downloaded to another location, set `WORLDUAV_OUTPUT` to that directory before running the commands.
+
 ## Citation
 
-<!-- Intentionally empty until the arXiv citation is available. -->
+```bibtex
+@misc{liu2026worlduavscalinguavdata,
+  title={WorldUAV: Scaling UAV Data Synthesis via World Models},
+  author={Xuewen Liu and Mengjuan Chen and Jing Zhang and Mengzhe Shen and Zekun Xu and Zibo Chen and Zuoxiu Zhang and Yue Dong and Zhikai Li and Qingyi Gu},
+  year={2026},
+  eprint={2611.33682},
+  archivePrefix={arXiv},
+  primaryClass={cs.CV},
+  url={https://arxiv.org/abs/2611.33682},
+}
+```
